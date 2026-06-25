@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        textarea{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        input[type=file]{
+            margin-top:10px;
+            margin-bottom:20px;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        table{
+            width:100%;
+            margin-top:30px;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#007bff;
+            color:white;
+            padding:12px;
+        }
+
+        table td{
+            padding:12px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        .top{
+            background:#d4edda;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Screening System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Job Description</label>
+
+        <textarea
+            name="job_description"
+            rows="10"
+            placeholder="Paste Job Description Here..."
+            required>
+        </textarea>
+
+        <label>Upload Resumes (PDF)</label>
+        <br>
+
+        <input
+            type="file"
+            name="resumes"
+            multiple
+            required>
+
+        <br>
+
+        <button type="submit">
+            Rank Candidates
+        </button>
+
+    </form>
+
+    {% if results %}
+
+    <h2 style="margin-top:30px;">
+        Ranking Results
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Rank</th>
+            <th>Resume</th>
+            <th>Match %</th>
+        </tr>
+
+        {% for r in results %}
+
+        <tr {% if loop.index == 1 %}class="top"{% endif %}>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.resume }}</td>
+            <td>{{ r.score }}%</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
